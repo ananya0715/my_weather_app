@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/weather_model.dart';
 import '../models/forecast_model.dart';
 
 class WeatherService {
-  static const String _apiKey = '21a1beddcd6e3a027ef8ee129fe22fb9';
+  static final String _apiKey =
+      dotenv.env['OPENWEATHER_API_KEY'] ?? '21a1beddcd6e3a027ef8ee129fe22fb9';
   static const String _baseUrl = 'https://api.openweathermap.org/data/2.5';
 
   /// Fetches current weather for a given city name.
