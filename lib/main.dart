@@ -3,9 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'providers/weather_provider.dart';
 import 'screens/home_screen.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load .env file FIRST
+  await dotenv.load(fileName: ".env");
 
   // Lock to portrait mode
   SystemChrome.setPreferredOrientations([
@@ -23,30 +27,8 @@ void main() {
 
   runApp(
     ChangeNotifierProvider(
-      // Auto-load weather when app starts
       create: (_) => WeatherProvider()..loadDefaultWeather(),
       child: const WeatherApp(),
     ),
   );
-}
-
-class WeatherApp extends StatelessWidget {
-  const WeatherApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Weather App',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        fontFamily: 'sans-serif',
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1E6A8A),
-          brightness: Brightness.dark,
-        ),
-      ),
-      home: const HomeScreen(),
-    );
-  }
 }
